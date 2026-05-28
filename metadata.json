@@ -1,0 +1,6 @@
+{
+  "name": "b-daab Multimodal Document Parser Workspace",
+  "description": "An interactive full-stack workspace, code explorer, and pipeline simulator for the b-daab multimodal business document analysis and optical character recognition (OCR) system.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,22 @@
+version: "3.8"
+
+services:
+  bdaab-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: bdaab_streamlit_service
+    ports:
+      - "8501:8501"
+    environment:
+      - BDAAB_DEBUG=True
+      - BDAAB_PRIMARY_OCR_ENGINE=easyocr
+      - GEMINI_API_KEY=${GEMINI_API_KEY}
+    volumes:
+      - .:/app
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8501/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
